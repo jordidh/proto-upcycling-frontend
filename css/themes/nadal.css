@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Tema "nadal"
+   Inspirat en la il·lustració "Fem espai per al Nadal!": pergamí càlid,
+   verd avet, vermell de baia, cartró kraft i una lletra d'escriptura a mà.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap");
+
+[data-theme="nadal"] {
+  --rgb-bg: 244 237 221;             /* pergamí */
+  --rgb-surface: 255 251 241;        /* paper de targeta */
+  --rgb-ink: 43 33 24;               /* tinta fosca */
+  --rgb-muted: 107 91 75;
+  --rgb-line: 220 203 174;
+
+  --rgb-primary: 47 94 61;           /* avet */
+  --rgb-primary-ink: 255 255 255;
+  --rgb-primary-hover: 35 74 46;
+  --rgb-primary-soft: 225 235 216;
+  --rgb-primary-light: 110 154 94;   /* verd fulla */
+
+  --rgb-accent: 179 55 43;           /* vermell de baia */
+  --rgb-accent-hover: 142 42 32;
+
+  --rgb-ok-bg: 225 235 216;   --rgb-ok-ink: 35 74 46;
+  --rgb-warn-bg: 247 230 181; --rgb-warn-ink: 122 90 12;   /* moutarda */
+  --rgb-parts-bg: 217 235 241; --rgb-parts-ink: 45 94 112; /* cel d'hivern */
+  --rgb-co2-bg: 228 239 217;  --rgb-co2-ink: 61 106 34;
+
+  --rgb-danger: 163 38 28;
+  --rgb-disabled-bg: 230 222 208;
+  --rgb-disabled-ink: 125 113 99;
+
+  /* Capçalera i heroi: cel d'hivern que es fon amb el pergamí */
+  --hero-bg: linear-gradient(180deg, #bfdce6 0%, #e6ebdc 45%, #f4eddd 100%);
+  --rgb-hero-ink: 43 33 24;
+  --hero-card: rgba(255, 251, 241, 0.82);
+  --hero-card-line: rgba(196, 154, 108, 0.55);
+  --header-bg: rgba(244, 237, 221, 0.94);
+
+  /* Tipografia: títols a mà, text de lectura neta */
+  --font-display: "Dancing Script", "Brush Script MT", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 0 rgba(90, 60, 30, 0.08), 0 10px 26px -12px rgba(90, 60, 30, 0.35);
+  --shadow-lift: 0 2px 0 rgba(90, 60, 30, 0.1), 0 18px 36px -14px rgba(90, 60, 30, 0.4);
+}

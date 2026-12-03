@@ -5,18 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reviu | Economia circular per a municipis, entitats i ciutadania</title>
   <meta name="description" content="Reviu connecta deixalleries, Repair Cafès, entitats socials, empreses i ciutadania per trobar, reservar i reutilitzar objectes amb traçabilitat oficial. Apunta't al pilot.">
+  <!-- Estil visual: el tema s'aplica abans del primer pintat (veure js/theme.js) -->
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/themes/reviu.css">
+  <link rel="stylesheet" href="../css/themes/nadal.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Els colors llegeixen els tokens del tema actiu (css/themes/*.css).
+    // Format "R G B" per poder usar opacitats: bg-brand/50, text-ink/70...
+    var themed = function (name) { return 'rgb(var(--rgb-' + name + ') / <alpha-value>)'; };
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: '#F8FAF9',
-            emerald: { deep: '#064E3B', mint: '#10B981' },
-            amber: { cta: '#D97706', ctaDark: '#B45309' },
-            ink: '#1F2937'
+            paper: themed('bg'),
+            surface: themed('surface'),
+            ink: themed('ink'),
+            muted: themed('muted'),
+            line: themed('line'),
+            brand: { DEFAULT: themed('primary'), hover: themed('primary-hover'), soft: themed('primary-soft'), light: themed('primary-light') },
+            cta: { DEFAULT: themed('accent'), hover: themed('accent-hover') },
+            warn: { DEFAULT: themed('warn-bg'), ink: themed('warn-ink') },
+            danger: themed('danger')
           },
-          fontFamily: { sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] }
+          fontFamily: {
+            sans: ['var(--font-body)'],
+            display: ['var(--font-display)']
+          }
         }
       }
     };
@@ -27,47 +42,50 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
-    :focus-visible { outline: 3px solid #10B981; outline-offset: 2px; }
-    .ring-soft { box-shadow: 0 1px 2px rgba(6,78,59,.06), 0 8px 24px -12px rgba(6,78,59,.25); }
+    h1, h2, h3 { font-family: var(--font-display); }
+    :focus-visible { outline: 3px solid rgb(var(--rgb-primary-light)); outline-offset: 2px; }
+    .ring-soft { box-shadow: var(--shadow-lift); }
   </style>
 </head>
-<body class="bg-cream text-ink font-sans antialiased">
+<body class="bg-paper text-ink font-sans antialiased">
 
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-3 focus:py-2 focus:rounded-md focus:shadow" data-i18n="skip">Salta al contingut</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-surface focus:px-3 focus:py-2 focus:rounded-md focus:shadow" data-i18n="skip">Salta al contingut</a>
 
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-emerald-deep/10">
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-brand/10">
     <nav class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4" aria-label="Navegació principal">
-      <a href="#top" class="flex items-center gap-2 font-bold text-emerald-deep text-lg" aria-label="Reviu">
+      <a href="#top" class="flex items-center gap-2 font-bold text-brand text-lg" aria-label="Reviu">
         <!-- Logo: trèvol de 4 fulles amb fletxes circulars -->
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <g fill="#10B981">
+          <g style="fill:rgb(var(--rgb-primary-light))">
             <circle cx="12" cy="11" r="5"/>
             <circle cx="20" cy="11" r="5"/>
             <circle cx="12" cy="19" r="5"/>
             <circle cx="20" cy="19" r="5"/>
           </g>
-          <path d="M16 3.5 a12.5 12.5 0 1 1 -10.8 6.2" fill="none" stroke="#064E3B" stroke-width="2" stroke-linecap="round"/>
-          <path d="M5.2 6.2 l0.2 3.8 l3.6 -1" fill="none" stroke="#064E3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 3.5 a12.5 12.5 0 1 1 -10.8 6.2" fill="none" style="stroke:rgb(var(--rgb-primary))" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5.2 6.2 l0.2 3.8 l3.6 -1" fill="none" style="stroke:rgb(var(--rgb-primary))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Reviu
       </a>
 
       <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink/80">
-        <li><a class="hover:text-emerald-deep" href="#com-funciona" data-i18n="nav_how">Com funciona</a></li>
-        <li><a class="hover:text-emerald-deep" href="#per-a-qui" data-i18n="nav_who">Per a qui és</a></li>
-        <li><a class="hover:text-emerald-deep" href="#impacte" data-i18n="nav_impact">Impacte</a></li>
-        <li><a class="hover:text-emerald-deep" href="#faq" data-i18n="nav_faq">Preguntes freqüents</a></li>
+        <li><a class="hover:text-brand" href="#com-funciona" data-i18n="nav_how">Com funciona</a></li>
+        <li><a class="hover:text-brand" href="#per-a-qui" data-i18n="nav_who">Per a qui és</a></li>
+        <li><a class="hover:text-brand" href="#impacte" data-i18n="nav_impact">Impacte</a></li>
+        <li><a class="hover:text-brand" href="#faq" data-i18n="nav_faq">Preguntes freqüents</a></li>
       </ul>
 
       <div class="flex items-center gap-3">
+        <label class="sr-only" for="theme-select" data-i18n="theme_label">Estil</label>
+        <select id="theme-select" class="rounded-lg border border-brand/20 bg-surface px-2 py-1.5 text-sm font-medium text-brand focus:outline-none focus:border-brand-light"></select>
         <label class="sr-only" for="lang-select" data-i18n="lang_label">Idioma</label>
-        <select id="lang-select" class="rounded-lg border border-emerald-deep/20 bg-white px-2 py-1.5 text-sm font-medium text-emerald-deep focus:outline-none focus:border-emerald-mint">
+        <select id="lang-select" class="rounded-lg border border-brand/20 bg-surface px-2 py-1.5 text-sm font-medium text-brand focus:outline-none focus:border-brand-light">
           <option value="ca">Català</option>
           <option value="es">Español</option>
           <option value="en">English</option>
         </select>
-        <a href="#registre" class="hidden sm:inline-flex items-center rounded-full bg-amber-cta px-4 py-2 text-sm font-semibold text-white shadow hover:bg-amber-ctaDark transition" data-i18n="nav_cta">
+        <a href="#registre" class="hidden sm:inline-flex items-center rounded-full bg-cta px-4 py-2 text-sm font-semibold text-white shadow hover:bg-cta-hover transition" data-i18n="nav_cta">
           Vull participar-hi
         </a>
       </div>
@@ -78,14 +96,14 @@
 
     <!-- HERO -->
     <section id="top" class="relative overflow-hidden">
-      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-emerald-mint/10 via-cream to-cream" aria-hidden="true"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-light/10 via-paper to-paper" aria-hidden="true"></div>
       <div class="mx-auto max-w-6xl px-4 pt-12 pb-16 md:pt-20 md:pb-24 grid gap-12 lg:grid-cols-2 lg:items-center">
 
         <div>
-          <p class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-emerald-deep ring-1 ring-emerald-deep/15">
+          <p class="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-brand ring-1 ring-brand/15">
             <span aria-hidden="true">🌱</span> <span data-i18n="hero_badge">Economia circular real al teu municipi · Prova Pilot 2026</span>
           </p>
-          <h1 class="mt-5 text-4xl md:text-5xl font-extrabold leading-tight tracking-tight text-emerald-deep" data-i18n="hero_h1">
+          <h1 class="mt-5 text-4xl md:text-5xl font-extrabold leading-tight tracking-tight text-brand" data-i18n="hero_h1">
             Dona una segona vida als objectes del teu barri. Estalvia diners, evita residus.
           </h1>
           <p class="mt-5 text-lg text-ink/75 max-w-xl" data-i18n="hero_lead">
@@ -95,25 +113,25 @@
           <form id="hero-form" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-xl" novalidate>
             <label class="sr-only" for="hero-email" data-i18n="hero_email_label">Correu electrònic</label>
             <input id="hero-email" type="email" required autocomplete="email" data-i18n-ph="hero_ph" placeholder="El teu correu electrònic"
-              class="flex-1 rounded-xl border border-emerald-deep/20 bg-white px-4 py-3 text-base focus:border-emerald-mint focus:outline-none">
-            <button type="submit" class="rounded-xl bg-amber-cta px-5 py-3 font-semibold text-white shadow-lg shadow-amber-cta/30 hover:bg-amber-ctaDark transition whitespace-nowrap" data-i18n="hero_btn">
+              class="flex-1 rounded-xl border border-brand/20 bg-surface px-4 py-3 text-base focus:border-brand-light focus:outline-none">
+            <button type="submit" class="rounded-xl bg-cta px-5 py-3 font-semibold text-white shadow-lg shadow-cta/30 hover:bg-cta-hover transition whitespace-nowrap" data-i18n="hero_btn">
               Reserva la teva plaça al pilot
             </button>
           </form>
-          <p id="hero-error" class="mt-2 text-sm text-red-700" role="alert" hidden></p>
+          <p id="hero-error" class="mt-2 text-sm text-danger" role="alert" hidden></p>
           <p class="mt-3 text-sm text-ink/60" data-i18n="hero_trust">Gratuït · Sense compromís · Accés prioritari</p>
         </div>
 
         <!-- Previsualització interactiva de l'app -->
         <div class="relative">
-          <div class="rounded-3xl bg-white p-5 md:p-6 ring-soft ring-1 ring-emerald-deep/10">
+          <div class="rounded-3xl bg-surface p-5 md:p-6 ring-soft ring-1 ring-brand/10">
             <div class="flex items-center justify-between text-xs text-ink/60 mb-4">
-              <span class="font-semibold text-emerald-deep" data-i18n="demo_head">Reviu · Catàleg</span>
-              <span class="rounded-full bg-emerald-mint/15 px-2 py-0.5 text-emerald-deep font-medium" data-i18n="demo_count">3 objectes a prop</span>
+              <span class="font-semibold text-brand" data-i18n="demo_head">Reviu · Catàleg</span>
+              <span class="rounded-full bg-brand-light/15 px-2 py-0.5 text-brand font-medium" data-i18n="demo_count">3 objectes a prop</span>
             </div>
 
-            <article class="rounded-2xl border border-emerald-deep/10 overflow-hidden">
-              <div class="h-40 bg-gradient-to-br from-amber-100 via-amber-50 to-emerald-mint/20 flex items-center justify-center" aria-hidden="true">
+            <article class="rounded-2xl border border-brand/10 overflow-hidden">
+              <div class="h-40 bg-gradient-to-br from-warn via-surface to-brand-light/20 flex items-center justify-center" aria-hidden="true">
                 <!-- Il·lustració: taula de fusta -->
                 <svg width="150" height="110" viewBox="0 0 150 110">
                   <rect x="10" y="24" width="130" height="14" rx="3" fill="#B45309"/>
@@ -129,15 +147,15 @@
                     <h2 class="font-semibold text-ink" data-i18n="demo_title">Taula de fusta massissa</h2>
                     <p class="text-sm text-ink/60">Punt Verd Gràcia · Barcelona - Gràcia</p>
                   </div>
-                  <p class="text-lg font-bold text-emerald-deep" id="demo-price">0 €</p>
+                  <p class="text-lg font-bold text-brand" id="demo-price">0 €</p>
                 </div>
                 <div class="mt-3 flex flex-wrap gap-2 text-xs">
-                  <span class="rounded-full bg-emerald-deep/10 px-2.5 py-1 text-emerald-deep font-medium" data-i18n="demo_tag_func">Funcional</span>
-                  <span class="rounded-full bg-emerald-mint/15 px-2.5 py-1 text-emerald-deep font-medium" data-i18n="demo_tag_co2">Estalvi: 24 kg CO₂</span>
-                  <span class="rounded-full bg-amber-100 px-2.5 py-1 text-amber-800 font-medium" data-i18n="demo_tag_warranty">Garantia 1 any</span>
+                  <span class="rounded-full bg-brand/10 px-2.5 py-1 text-brand font-medium" data-i18n="demo_tag_func">Funcional</span>
+                  <span class="rounded-full bg-brand-light/15 px-2.5 py-1 text-brand font-medium" data-i18n="demo_tag_co2">Estalvi: 24 kg CO₂</span>
+                  <span class="rounded-full bg-warn px-2.5 py-1 text-warn-ink font-medium" data-i18n="demo_tag_warranty">Garantia 1 any</span>
                 </div>
                 <button id="demo-btn" type="button" data-state="free"
-                  class="mt-4 w-full rounded-xl bg-emerald-deep px-4 py-2.5 font-semibold text-white hover:bg-emerald-deep/90 transition" data-i18n="demo_btn">
+                  class="mt-4 w-full rounded-xl bg-brand px-4 py-2.5 font-semibold text-white hover:bg-brand/90 transition" data-i18n="demo_btn">
                   Reservar aquest objecte
                 </button>
                 <p id="demo-msg" class="mt-2 text-xs text-ink/60 min-h-[1rem]" aria-live="polite"></p>
@@ -150,26 +168,26 @@
     </section>
 
     <!-- SOCIAL PROOF / IMPACTE -->
-    <section id="impacte" class="bg-white border-y border-emerald-deep/10 scroll-mt-20">
+    <section id="impacte" class="bg-surface border-y border-brand/10 scroll-mt-20">
       <div class="mx-auto max-w-6xl px-4 py-14">
-        <p class="text-center text-sm font-semibold uppercase tracking-wider text-emerald-mint" data-i18n="impact_kicker">Per què ara</p>
-        <h2 class="mt-2 text-center text-3xl font-bold text-emerald-deep" data-i18n="impact_title">Les xifres que ens han motivat</h2>
+        <p class="text-center text-sm font-semibold uppercase tracking-wider text-brand-light" data-i18n="impact_kicker">Per què ara</p>
+        <h2 class="mt-2 text-center text-3xl font-bold text-brand" data-i18n="impact_title">Les xifres que ens han motivat</h2>
 
         <dl class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          <div class="rounded-2xl bg-cream p-6">
-            <dd class="text-4xl md:text-5xl font-extrabold text-emerald-deep"><span data-count="75">0</span>%</dd>
+          <div class="rounded-2xl bg-paper p-6">
+            <dd class="text-4xl md:text-5xl font-extrabold text-brand"><span data-count="75">0</span>%</dd>
             <dt class="mt-2 text-sm text-ink/70" data-i18n="stat1">de la població espanyola ha comprat productes de segona mà</dt>
           </div>
-          <div class="rounded-2xl bg-cream p-6">
-            <dd class="text-4xl md:text-5xl font-extrabold text-emerald-deep"><span data-count="15">0</span>–25%</dd>
+          <div class="rounded-2xl bg-paper p-6">
+            <dd class="text-4xl md:text-5xl font-extrabold text-brand"><span data-count="15">0</span>–25%</dd>
             <dt class="mt-2 text-sm text-ink/70" data-i18n="stat2">dels mobles de les deixalleries podrien tornar a usar-se</dt>
           </div>
-          <div class="rounded-2xl bg-cream p-6">
-            <dd class="text-4xl md:text-5xl font-extrabold text-emerald-deep"><span data-count="3">0</span>%</dd>
+          <div class="rounded-2xl bg-paper p-6">
+            <dd class="text-4xl md:text-5xl font-extrabold text-brand"><span data-count="3">0</span>%</dd>
             <dt class="mt-2 text-sm text-ink/70" data-i18n="stat3">com a màxim es prepara realment per a la reutilització</dt>
           </div>
-          <div class="rounded-2xl bg-cream p-6">
-            <dd class="text-4xl md:text-5xl font-extrabold text-emerald-deep"><span data-count="40">0</span>%+</dd>
+          <div class="rounded-2xl bg-paper p-6">
+            <dd class="text-4xl md:text-5xl font-extrabold text-brand"><span data-count="40">0</span>%+</dd>
             <dt class="mt-2 text-sm text-ink/70" data-i18n="stat4">de recuperació de petits aparells quan les entitats hi accedeixen a temps</dt>
           </div>
         </dl>
@@ -184,45 +202,45 @@
     <!-- PROBLEMA VS SOLUCIÓ -->
     <section class="mx-auto max-w-6xl px-4 py-20">
       <div class="max-w-2xl">
-        <p class="text-sm font-semibold uppercase tracking-wider text-emerald-mint" data-i18n="prob_kicker">Per què Reviu?</p>
-        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-emerald-deep" data-i18n="prob_title">Ara mateix, la major part del que es podria reutilitzar acaba triturat</h2>
+        <p class="text-sm font-semibold uppercase tracking-wider text-brand-light" data-i18n="prob_kicker">Per què Reviu?</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-brand" data-i18n="prob_title">Ara mateix, la major part del que es podria reutilitzar acaba triturat</h2>
       </div>
 
       <div class="mt-10 grid gap-6 md:grid-cols-2">
-        <div class="rounded-3xl bg-white p-7 ring-1 ring-red-900/10">
+        <div class="rounded-3xl bg-surface p-7 ring-1 ring-red-900/10">
           <h3 class="text-lg font-bold text-red-800 flex items-center gap-2"><span aria-hidden="true">✕</span> <span data-i18n="prob_bad_h">Avui</span></h3>
           <ul class="mt-5 space-y-4 text-ink/80">
-            <li class="flex gap-3"><span class="text-red-700" aria-hidden="true">•</span> <span data-i18n="prob_bad_1">Només un 1–3% dels mobles dipositats es prepara per a la reutilització.</span></li>
-            <li class="flex gap-3"><span class="text-red-700" aria-hidden="true">•</span> <span data-i18n="prob_bad_2">El transport (40–80 €) sovint costa més que el valor del moble.</span></li>
-            <li class="flex gap-3"><span class="text-red-700" aria-hidden="true">•</span> <span data-i18n="prob_bad_3">Els aparells es malmeten a la intempèrie o els roben el coure i el motor.</span></li>
-            <li class="flex gap-3"><span class="text-red-700" aria-hidden="true">•</span> <span data-i18n="prob_bad_4">Sense garantia ni certificat elèctric, moltes entitats no els poden vendre.</span></li>
-            <li class="flex gap-3"><span class="text-red-700" aria-hidden="true">•</span> <span data-i18n="prob_bad_5">Els tràmits amb l'ARC són lents i manuals.</span></li>
+            <li class="flex gap-3"><span class="text-danger" aria-hidden="true">•</span> <span data-i18n="prob_bad_1">Només un 1–3% dels mobles dipositats es prepara per a la reutilització.</span></li>
+            <li class="flex gap-3"><span class="text-danger" aria-hidden="true">•</span> <span data-i18n="prob_bad_2">El transport (40–80 €) sovint costa més que el valor del moble.</span></li>
+            <li class="flex gap-3"><span class="text-danger" aria-hidden="true">•</span> <span data-i18n="prob_bad_3">Els aparells es malmeten a la intempèrie o els roben el coure i el motor.</span></li>
+            <li class="flex gap-3"><span class="text-danger" aria-hidden="true">•</span> <span data-i18n="prob_bad_4">Sense garantia ni certificat elèctric, moltes entitats no els poden vendre.</span></li>
+            <li class="flex gap-3"><span class="text-danger" aria-hidden="true">•</span> <span data-i18n="prob_bad_5">Els tràmits amb l'ARC són lents i manuals.</span></li>
           </ul>
         </div>
 
-        <div class="rounded-3xl bg-emerald-deep p-7 text-white shadow-xl">
-          <h3 class="text-lg font-bold text-emerald-mint flex items-center gap-2"><span aria-hidden="true">✓</span> <span data-i18n="prob_good_h">Amb Reviu</span></h3>
+        <div class="rounded-3xl bg-brand p-7 text-white shadow-xl">
+          <h3 class="text-lg font-bold text-brand-light flex items-center gap-2"><span aria-hidden="true">✓</span> <span data-i18n="prob_good_h">Amb Reviu</span></h3>
           <ul class="mt-5 space-y-4 text-white/90">
-            <li class="flex gap-3"><span class="text-emerald-mint" aria-hidden="true">•</span> <span data-i18n="prob_good_1">Les deixalleries i entitats publiquen l'objecte en segons, i els tallers el veuen a l'instant.</span></li>
-            <li class="flex gap-3"><span class="text-emerald-mint" aria-hidden="true">•</span> <span data-i18n="prob_good_2">La cerca per proximitat et mostra el que tens a prop, sense exposar la teva adreça.</span></li>
-            <li class="flex gap-3"><span class="text-emerald-mint" aria-hidden="true">•</span> <span data-i18n="prob_good_3">Cada objecte té estat, garantia i preu clars abans de reservar-lo.</span></li>
-            <li class="flex gap-3"><span class="text-emerald-mint" aria-hidden="true">•</span> <span data-i18n="prob_good_4">Els estats de traçabilitat per a l'ARC es registren automàticament.</span></li>
-            <li class="flex gap-3"><span class="text-emerald-mint" aria-hidden="true">•</span> <span data-i18n="prob_good_5">Reserves amb termini de 72 h: si no es recull, torna a estar disponible.</span></li>
+            <li class="flex gap-3"><span class="text-brand-light" aria-hidden="true">•</span> <span data-i18n="prob_good_1">Les deixalleries i entitats publiquen l'objecte en segons, i els tallers el veuen a l'instant.</span></li>
+            <li class="flex gap-3"><span class="text-brand-light" aria-hidden="true">•</span> <span data-i18n="prob_good_2">La cerca per proximitat et mostra el que tens a prop, sense exposar la teva adreça.</span></li>
+            <li class="flex gap-3"><span class="text-brand-light" aria-hidden="true">•</span> <span data-i18n="prob_good_3">Cada objecte té estat, garantia i preu clars abans de reservar-lo.</span></li>
+            <li class="flex gap-3"><span class="text-brand-light" aria-hidden="true">•</span> <span data-i18n="prob_good_4">Els estats de traçabilitat per a l'ARC es registren automàticament.</span></li>
+            <li class="flex gap-3"><span class="text-brand-light" aria-hidden="true">•</span> <span data-i18n="prob_good_5">Reserves amb termini de 72 h: si no es recull, torna a estar disponible.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- COM FUNCIONA -->
-    <section id="com-funciona" class="bg-white border-y border-emerald-deep/10 scroll-mt-20">
+    <section id="com-funciona" class="bg-surface border-y border-brand/10 scroll-mt-20">
       <div class="mx-auto max-w-6xl px-4 py-20">
         <div class="max-w-2xl">
-          <p class="text-sm font-semibold uppercase tracking-wider text-emerald-mint" data-i18n="how_kicker">Com funciona</p>
-          <h2 class="mt-2 text-3xl md:text-4xl font-bold text-emerald-deep" data-i18n="how_title">Tres passos, segons qui ets</h2>
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-light" data-i18n="how_kicker">Com funciona</p>
+          <h2 class="mt-2 text-3xl md:text-4xl font-bold text-brand" data-i18n="how_title">Tres passos, segons qui ets</h2>
         </div>
 
         <div class="mt-10" data-tabs>
-          <div role="tablist" aria-label="Tipus d'usuari" data-i18n-aria="how_tabs_aria" class="inline-flex flex-col sm:flex-row gap-2 rounded-2xl bg-cream p-1.5 ring-1 ring-emerald-deep/10 w-full sm:w-auto">
+          <div role="tablist" aria-label="Tipus d'usuari" data-i18n-aria="how_tabs_aria" class="inline-flex flex-col sm:flex-row gap-2 rounded-2xl bg-paper p-1.5 ring-1 ring-brand/10 w-full sm:w-auto">
             <button id="tab-a" role="tab" aria-selected="true" aria-controls="panel-a" type="button"
               class="tab-btn rounded-xl px-5 py-2.5 text-sm font-semibold transition text-left sm:text-center" data-i18n="tab_a">
               Ciutadania i reparadors
@@ -234,36 +252,36 @@
           </div>
 
           <div id="panel-a" role="tabpanel" aria-labelledby="tab-a" class="tab-panel mt-8 grid gap-5 md:grid-cols-3">
-            <div class="step-card rounded-2xl bg-cream p-6 ring-1 ring-emerald-deep/10">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-emerald-deep text-white font-bold">1</span>
+            <div class="step-card rounded-2xl bg-paper p-6 ring-1 ring-brand/10">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-brand text-white font-bold">1</span>
               <h3 class="mt-4 font-bold text-lg" data-i18n="a1_t">Cerca a prop de casa</h3>
               <p class="mt-2 text-ink/70" data-i18n="a1_d">Filtra per categoria, origen i estat. Veu què hi ha al teu barri o al teu municipi.</p>
             </div>
-            <div class="step-card rounded-2xl bg-cream p-6 ring-1 ring-emerald-deep/10">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-emerald-deep text-white font-bold">2</span>
+            <div class="step-card rounded-2xl bg-paper p-6 ring-1 ring-brand/10">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-brand text-white font-bold">2</span>
               <h3 class="mt-4 font-bold text-lg" data-i18n="a2_t">Reserva amb codi</h3>
               <p class="mt-2 text-ink/70" data-i18n="a2_d">Reserva en dos minuts i rep un codi de reserva (per exemple REC-84920) per recollir l'objecte.</p>
             </div>
-            <div class="step-card rounded-2xl bg-cream p-6 ring-1 ring-emerald-deep/10">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-emerald-deep text-white font-bold">3</span>
+            <div class="step-card rounded-2xl bg-paper p-6 ring-1 ring-brand/10">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-brand text-white font-bold">3</span>
               <h3 class="mt-4 font-bold text-lg" data-i18n="a3_t">Recull i estalvia</h3>
               <p class="mt-2 text-ink/70" data-i18n="a3_d">Recull l'objecte dins de 72 hores amb la garantia indicada. Tu també estalvies CO₂.</p>
             </div>
           </div>
 
           <div id="panel-b" role="tabpanel" aria-labelledby="tab-b" class="tab-panel mt-8 grid gap-5 md:grid-cols-3" hidden>
-            <div class="step-card rounded-2xl bg-cream p-6 ring-1 ring-emerald-deep/10">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-emerald-deep text-white font-bold">1</span>
+            <div class="step-card rounded-2xl bg-paper p-6 ring-1 ring-brand/10">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-brand text-white font-bold">1</span>
               <h3 class="mt-4 font-bold text-lg" data-i18n="b1_t">Publica en 30 segons</h3>
               <p class="mt-2 text-ink/70" data-i18n="b1_d">Puja un objecte o un lot des del mòbil, o carrega l'inventari amb un fitxer CSV o per API.</p>
             </div>
-            <div class="step-card rounded-2xl bg-cream p-6 ring-1 ring-emerald-deep/10">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-emerald-deep text-white font-bold">2</span>
+            <div class="step-card rounded-2xl bg-paper p-6 ring-1 ring-brand/10">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-brand text-white font-bold">2</span>
               <h3 class="mt-4 font-bold text-lg" data-i18n="b2_t">Geolocalització i alertes</h3>
               <p class="mt-2 text-ink/70" data-i18n="b2_d">La plataforma localitza el recurs i avisa automàticament tallers, entitats i professionals acreditats propers.</p>
             </div>
-            <div class="step-card rounded-2xl bg-cream p-6 ring-1 ring-emerald-deep/10">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-emerald-deep text-white font-bold">3</span>
+            <div class="step-card rounded-2xl bg-paper p-6 ring-1 ring-brand/10">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-brand text-white font-bold">3</span>
               <h3 class="mt-4 font-bold text-lg" data-i18n="b3_t">Traçabilitat i certificat</h3>
               <p class="mt-2 text-ink/70" data-i18n="b3_d">Estats oficials per a l'ARC, mètriques de CO₂ i kg desviats i certificat d'impacte, sense paperassa.</p>
             </div>
@@ -275,34 +293,34 @@
     <!-- PER A QUI ÉS -->
     <section id="per-a-qui" class="mx-auto max-w-6xl px-4 py-20 scroll-mt-20">
       <div class="max-w-2xl">
-        <p class="text-sm font-semibold uppercase tracking-wider text-emerald-mint" data-i18n="who_kicker">Per a qui és</p>
-        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-emerald-deep" data-i18n="who_title">Guanya tothom qui hi participa</h2>
+        <p class="text-sm font-semibold uppercase tracking-wider text-brand-light" data-i18n="who_kicker">Per a qui és</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-brand" data-i18n="who_title">Guanya tothom qui hi participa</h2>
       </div>
 
       <div class="mt-10 grid gap-6 sm:grid-cols-2">
-        <article class="rounded-3xl bg-white p-7 ring-1 ring-emerald-deep/10 hover:-translate-y-1 hover:shadow-lg transition">
+        <article class="rounded-3xl bg-surface p-7 ring-1 ring-brand/10 hover:-translate-y-1 hover:shadow-lg transition">
           <div class="text-3xl" aria-hidden="true">🛋️</div>
-          <h3 class="mt-3 text-xl font-bold text-emerald-deep" data-i18n="who1_t">Ciutadania</h3>
+          <h3 class="mt-3 text-xl font-bold text-brand" data-i18n="who1_t">Ciutadania</h3>
           <p class="mt-2 text-ink/75" data-i18n="who1_d">Mobles, peces i eines a cost zero o simbòlic, amb garantia. Cerca per barri o codi postal sense mostrar mai la teva adreça exacta.</p>
         </article>
-        <article class="rounded-3xl bg-white p-7 ring-1 ring-emerald-deep/10 hover:-translate-y-1 hover:shadow-lg transition">
+        <article class="rounded-3xl bg-surface p-7 ring-1 ring-brand/10 hover:-translate-y-1 hover:shadow-lg transition">
           <div class="text-3xl" aria-hidden="true">🔧</div>
-          <h3 class="mt-3 text-xl font-bold text-emerald-deep" data-i18n="who2_t">Repair Cafès i entitats socials</h3>
+          <h3 class="mt-3 text-xl font-bold text-brand" data-i18n="who2_t">Repair Cafès i entitats socials</h3>
           <p class="mt-2 text-ink/75" data-i18n="who2_d">Accés als materials abans que es malmetin a la intempèrie, amb circuits clars de recollida i un registre per certificar la seguretat elèctrica. Més inserció sociolaboral.</p>
         </article>
-        <article class="rounded-3xl bg-white p-7 ring-1 ring-emerald-deep/10 hover:-translate-y-1 hover:shadow-lg transition">
+        <article class="rounded-3xl bg-surface p-7 ring-1 ring-brand/10 hover:-translate-y-1 hover:shadow-lg transition">
           <div class="text-3xl" aria-hidden="true">🏢</div>
-          <h3 class="mt-3 text-xl font-bold text-emerald-deep" data-i18n="who3_t">Empreses i professionals</h3>
+          <h3 class="mt-3 text-xl font-bold text-brand" data-i18n="who3_t">Empreses i professionals</h3>
           <p class="mt-2 text-ink/75" data-i18n="who3_d">Dona sortida legal i àgil als excedents i al mobiliari en desús. Els professionals acreditats poden accedir a lots de fusta municipal amb els requisits LPRL validats.</p>
         </article>
-        <article class="rounded-3xl bg-white p-7 ring-1 ring-emerald-deep/10 hover:-translate-y-1 hover:shadow-lg transition">
+        <article class="rounded-3xl bg-surface p-7 ring-1 ring-brand/10 hover:-translate-y-1 hover:shadow-lg transition">
           <div class="text-3xl" aria-hidden="true">🏛️</div>
-          <h3 class="mt-3 text-xl font-bold text-emerald-deep" data-i18n="who4_t">Administració local</h3>
+          <h3 class="mt-3 text-xl font-bold text-brand" data-i18n="who4_t">Administració local</h3>
           <p class="mt-2 text-ink/75" data-i18n="who4_d">Compleix les metes de prevenció de residus i genera automàticament informes de kg desviats, CO₂ estalviat i dades exportables en JSON o CSV per a auditories ODS.</p>
-          <ul class="mt-5 space-y-3 text-sm text-ink/80 border-t border-emerald-deep/10 pt-5">
-            <li class="flex gap-3"><span class="shrink-0 rounded-md bg-emerald-deep px-2 py-0.5 text-xs font-bold text-white h-fit">ODS 11</span> <span data-i18n="ods11"><strong>Ciutats i comunitats sostenibles.</strong> Redueix l'impacte ambiental per càpita i reforça els Repair Cafès i les deixalleries de proximitat com a espais comunitaris.</span></li>
-            <li class="flex gap-3"><span class="shrink-0 rounded-md bg-emerald-deep px-2 py-0.5 text-xs font-bold text-white h-fit">ODS 12</span> <span data-i18n="ods12"><strong>Producció i consum responsables.</strong> Impulsa la jerarquia de residus: primer reutilitzar, després reparar i només al final reciclar (metes 12.2, 12.4 i 12.5).</span></li>
-            <li class="flex gap-3"><span class="shrink-0 rounded-md bg-emerald-deep px-2 py-0.5 text-xs font-bold text-white h-fit">ODS 13</span> <span data-i18n="ods13"><strong>Acció pel clima.</strong> Cada objecte reutilitzat evita l'energia i les emissions de fabricar-ne un de nou, i Reviu en calcula els kg de CO₂ estalviats.</span></li>
+          <ul class="mt-5 space-y-3 text-sm text-ink/80 border-t border-brand/10 pt-5">
+            <li class="flex gap-3"><span class="shrink-0 rounded-md bg-brand px-2 py-0.5 text-xs font-bold text-white h-fit">ODS 11</span> <span data-i18n="ods11"><strong>Ciutats i comunitats sostenibles.</strong> Redueix l'impacte ambiental per càpita i reforça els Repair Cafès i les deixalleries de proximitat com a espais comunitaris.</span></li>
+            <li class="flex gap-3"><span class="shrink-0 rounded-md bg-brand px-2 py-0.5 text-xs font-bold text-white h-fit">ODS 12</span> <span data-i18n="ods12"><strong>Producció i consum responsables.</strong> Impulsa la jerarquia de residus: primer reutilitzar, després reparar i només al final reciclar (metes 12.2, 12.4 i 12.5).</span></li>
+            <li class="flex gap-3"><span class="shrink-0 rounded-md bg-brand px-2 py-0.5 text-xs font-bold text-white h-fit">ODS 13</span> <span data-i18n="ods13"><strong>Acció pel clima.</strong> Cada objecte reutilitzat evita l'energia i les emissions de fabricar-ne un de nou, i Reviu en calcula els kg de CO₂ estalviats.</span></li>
           </ul>
           <p class="mt-4 text-xs text-ink/60" data-i18n="ods_who">Segons l'OMS, allargar la vida útil dels aparells redueix residus electrònics tòxics i la contaminació de l'aire associada a la fabricació de productes nous.</p>
         </article>
@@ -312,31 +330,31 @@
     <!-- VÍDEOS -->
     <section id="videos" class="mx-auto max-w-6xl px-4 py-20 scroll-mt-20">
       <div class="max-w-2xl">
-        <p class="text-sm font-semibold uppercase tracking-wider text-emerald-mint" data-i18n="vid_kicker">Mira-ho en acció</p>
-        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-emerald-deep" data-i18n="vid_title">Com es veu Reviu en el dia a dia</h2>
+        <p class="text-sm font-semibold uppercase tracking-wider text-brand-light" data-i18n="vid_kicker">Mira-ho en acció</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-brand" data-i18n="vid_title">Com es veu Reviu en el dia a dia</h2>
       </div>
 
       <div class="mt-10 grid gap-6 md:grid-cols-2">
-        <figure class="rounded-3xl bg-white p-4 ring-1 ring-emerald-deep/10">
+        <figure class="rounded-3xl bg-surface p-4 ring-1 ring-brand/10">
           <video class="w-full rounded-2xl bg-black" controls preload="metadata" playsinline
             aria-describedby="video-1-desc">
             <source src="../videos/Upcycling%20-%20Escenari%201.mp4" type="video/mp4">
             <span data-i18n="vid_fallback">El teu navegador no pot reproduir aquest vídeo.</span>
           </video>
           <figcaption id="video-1-desc" class="mt-4 px-2 pb-2">
-            <h3 class="font-bold text-emerald-deep" data-i18n="vid1_t">Escenari 1: reutilitzar un objecte</h3>
+            <h3 class="font-bold text-brand" data-i18n="vid1_t">Escenari 1: reutilitzar un objecte</h3>
             <p class="mt-1 text-sm text-ink/70" data-i18n="vid1_d">Un objecte en bon estat arriba a la deixalleria, es publica a Reviu i un taller el repara i el torna a posar a la venda amb garantia.</p>
           </figcaption>
         </figure>
 
-        <figure class="rounded-3xl bg-white p-4 ring-1 ring-emerald-deep/10">
+        <figure class="rounded-3xl bg-surface p-4 ring-1 ring-brand/10">
           <video class="w-full rounded-2xl bg-black" controls preload="metadata" playsinline
             aria-describedby="video-2-desc">
             <source src="../videos/Upcycling%20-%20Escenari%202.mp4" type="video/mp4">
             <span data-i18n="vid_fallback">El teu navegador no pot reproduir aquest vídeo.</span>
           </video>
           <figcaption id="video-2-desc" class="mt-4 px-2 pb-2">
-            <h3 class="font-bold text-emerald-deep" data-i18n="vid2_t">Escenari 2: encàrrec municipal</h3>
+            <h3 class="font-bold text-brand" data-i18n="vid2_t">Escenari 2: encàrrec municipal</h3>
             <p class="mt-1 text-sm text-ink/70" data-i18n="vid2_d">Un ajuntament publica una tasca, com la retirada d'un arbre caigut, i professionals acreditats l'accepten en un clic.</p>
           </figcaption>
         </figure>
@@ -344,10 +362,10 @@
     </section>
 
     <!-- REGISTRE -->
-    <section id="registre" class="bg-emerald-deep text-white scroll-mt-20">
+    <section id="registre" class="bg-brand text-white scroll-mt-20">
       <div class="mx-auto max-w-6xl px-4 py-20 grid gap-12 lg:grid-cols-2 lg:items-start">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-wider text-emerald-mint" data-i18n="reg_kicker">Pilot 2026 · Accés prioritari</p>
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-light" data-i18n="reg_kicker">Pilot 2026 · Accés prioritari</p>
           <h2 class="mt-2 text-3xl md:text-4xl font-bold" data-i18n="reg_title">Uneix-te a la comunitat que transforma residus en recursos</h2>
           <p class="mt-5 text-white/80 max-w-md" data-i18n="reg_lead">Apunta't al llistat d'espera del pilot. T'avisarem quan el teu municipi o la teva entitat pugui començar, i tindràs accés prioritari a les primeres reserves.</p>
           <ul class="mt-6 space-y-2 text-white/80 text-sm">
@@ -357,7 +375,7 @@
           </ul>
         </div>
 
-        <div class="rounded-3xl bg-white text-ink p-6 md:p-8 shadow-2xl">
+        <div class="rounded-3xl bg-surface text-ink p-6 md:p-8 shadow-2xl">
           <!-- Formulari -->
           <form id="waitlist-form" novalidate class="space-y-5" aria-describedby="form-hint">
             <p id="form-hint" class="text-sm text-ink/60" data-i18n="f_hint">Els camps amb * són obligatoris.</p>
@@ -365,47 +383,47 @@
             <div>
               <label for="f-nom" class="block text-sm font-semibold"><span data-i18n="f_nom">Nom o organització</span> *</label>
               <input id="f-nom" name="nom" type="text" required autocomplete="name" aria-describedby="err-nom"
-                class="mt-1.5 w-full rounded-xl border border-ink/20 px-4 py-3 focus:border-emerald-mint focus:outline-none">
-              <p id="err-nom" class="mt-1 text-sm text-red-700" hidden></p>
+                class="mt-1.5 w-full rounded-xl border border-ink/20 px-4 py-3 focus:border-brand-light focus:outline-none">
+              <p id="err-nom" class="mt-1 text-sm text-danger" hidden></p>
             </div>
 
             <div>
               <label for="f-email" class="block text-sm font-semibold"><span data-i18n="f_email">Correu electrònic</span> *</label>
               <input id="f-email" name="email" type="email" required autocomplete="email" aria-describedby="err-email"
-                class="mt-1.5 w-full rounded-xl border border-ink/20 px-4 py-3 focus:border-emerald-mint focus:outline-none">
-              <p id="err-email" class="mt-1 text-sm text-red-700" hidden></p>
+                class="mt-1.5 w-full rounded-xl border border-ink/20 px-4 py-3 focus:border-brand-light focus:outline-none">
+              <p id="err-email" class="mt-1 text-sm text-danger" hidden></p>
             </div>
 
             <div>
               <label for="f-municipi" class="block text-sm font-semibold"><span data-i18n="f_municipi">Municipi o codi postal</span> *</label>
               <input id="f-municipi" name="municipi" type="text" required autocomplete="postal-code" aria-describedby="err-municipi"
-                class="mt-1.5 w-full rounded-xl border border-ink/20 px-4 py-3 focus:border-emerald-mint focus:outline-none">
-              <p id="err-municipi" class="mt-1 text-sm text-red-700" hidden></p>
+                class="mt-1.5 w-full rounded-xl border border-ink/20 px-4 py-3 focus:border-brand-light focus:outline-none">
+              <p id="err-municipi" class="mt-1 text-sm text-danger" hidden></p>
             </div>
 
             <div>
               <label for="f-rol" class="block text-sm font-semibold"><span data-i18n="f_rol">Quin és el teu perfil?</span> *</label>
               <select id="f-rol" name="rol" required aria-describedby="err-rol"
-                class="mt-1.5 w-full rounded-xl border border-ink/20 bg-white px-4 py-3 focus:border-emerald-mint focus:outline-none">
+                class="mt-1.5 w-full rounded-xl border border-ink/20 bg-surface px-4 py-3 focus:border-brand-light focus:outline-none">
                 <option value="" data-i18n="f_rol_ph">Tria una opció…</option>
                 <option value="particular" data-i18n="rol_1">Sóc particular (vull buscar/reparar)</option>
                 <option value="entitat" data-i18n="rol_2">Sóc un Repair Café / Entitat Social</option>
                 <option value="empresa" data-i18n="rol_3">Sóc una Empresa / Professional</option>
                 <option value="administracio" data-i18n="rol_4">Represento un Ajuntament / Administració</option>
               </select>
-              <p id="err-rol" class="mt-1 text-sm text-red-700" hidden></p>
+              <p id="err-rol" class="mt-1 text-sm text-danger" hidden></p>
             </div>
 
             <div>
               <label class="flex items-start gap-3 text-sm">
                 <input id="f-privacitat" name="privacitat" type="checkbox" required aria-describedby="err-privacitat"
-                  class="mt-1 h-4 w-4 accent-emerald-deep">
-                <span><span data-i18n="f_priv_1">He llegit i accepto la</span> <a href="#" class="underline text-emerald-deep" data-i18n="f_priv_link">política de privacitat</a> <span data-i18n="f_priv_2">i consento el tractament de les meves dades per a l'accés al pilot (RGPD).</span> *</span>
+                  class="mt-1 h-4 w-4 accent-brand">
+                <span><span data-i18n="f_priv_1">He llegit i accepto la</span> <a href="#" class="underline text-brand" data-i18n="f_priv_link">política de privacitat</a> <span data-i18n="f_priv_2">i consento el tractament de les meves dades per a l'accés al pilot (RGPD).</span> *</span>
               </label>
-              <p id="err-privacitat" class="mt-1 text-sm text-red-700" hidden></p>
+              <p id="err-privacitat" class="mt-1 text-sm text-danger" hidden></p>
             </div>
 
-            <button type="submit" class="w-full rounded-xl bg-amber-cta px-5 py-3.5 font-semibold text-white shadow-lg shadow-amber-cta/30 hover:bg-amber-ctaDark transition" data-i18n="f_submit">
+            <button type="submit" class="w-full rounded-xl bg-cta px-5 py-3.5 font-semibold text-white shadow-lg shadow-cta/30 hover:bg-cta-hover transition" data-i18n="f_submit">
               Vull formar part del projecte
             </button>
             <p id="form-status" class="text-sm text-ink/60 min-h-[1rem]" role="status"></p>
@@ -413,9 +431,9 @@
 
           <!-- Estat d'èxit -->
           <div id="success" class="text-center py-6" hidden tabindex="-1">
-            <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-mint/15 text-3xl" aria-hidden="true">🌿</div>
-            <span class="mt-4 inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-800" data-i18n="s_badge">Circular Ambassador</span>
-            <h3 class="mt-3 text-2xl font-bold text-emerald-deep"><span data-i18n="s_hello">Benvingut/da</span>, <span id="success-name"></span>!</h3>
+            <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-light/15 text-3xl" aria-hidden="true">🌿</div>
+            <span class="mt-4 inline-block rounded-full bg-warn px-3 py-1 text-xs font-bold uppercase tracking-wider text-warn-ink" data-i18n="s_badge">Circular Ambassador</span>
+            <h3 class="mt-3 text-2xl font-bold text-brand"><span data-i18n="s_hello">Benvingut/da</span>, <span id="success-name"></span>!</h3>
             <p class="mt-2 text-ink/70" data-i18n="s_text">T'hem reservat la teva plaça al pilot. Quan s'obri el teu municipi, t'avisarem.</p>
 
             <p class="mt-6 text-sm font-semibold text-ink/70" data-i18n="s_share">Comparteix-ho amb els teus veïns</p>
@@ -423,7 +441,7 @@
               <a id="share-wa" href="#" target="_blank" rel="noopener" class="rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">WhatsApp</a>
               <a id="share-tg" href="#" target="_blank" rel="noopener" class="rounded-xl bg-[#229ED9] px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90">Telegram</a>
             </div>
-            <button id="reset-form" type="button" class="mt-6 text-sm underline text-emerald-deep" data-i18n="s_reset">Registrar una altra persona</button>
+            <button id="reset-form" type="button" class="mt-6 text-sm underline text-brand" data-i18n="s_reset">Registrar una altra persona</button>
           </div>
         </div>
       </div>
@@ -432,42 +450,42 @@
     <!-- FAQ -->
     <section id="faq" class="mx-auto max-w-3xl px-4 py-20 scroll-mt-20">
       <div class="text-center">
-        <p class="text-sm font-semibold uppercase tracking-wider text-emerald-mint" data-i18n="faq_kicker">Dubtes habituals</p>
-        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-emerald-deep" data-i18n="faq_title">Preguntes freqüents</h2>
+        <p class="text-sm font-semibold uppercase tracking-wider text-brand-light" data-i18n="faq_kicker">Dubtes habituals</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-brand" data-i18n="faq_title">Preguntes freqüents</h2>
       </div>
 
       <div class="mt-10 space-y-3" data-accordion>
-        <div class="rounded-2xl bg-white ring-1 ring-emerald-deep/10">
+        <div class="rounded-2xl bg-surface ring-1 ring-brand/10">
           <h3><button type="button" class="acc-btn flex w-full items-center justify-between gap-4 p-5 text-left font-semibold" aria-expanded="false" aria-controls="faq-1" id="faq-b1">
             <span data-i18n="q1">Quina diferència hi ha amb Wallapop?</span>
-            <span class="acc-icon text-emerald-deep text-xl transition-transform" aria-hidden="true">+</span></button></h3>
+            <span class="acc-icon text-brand text-xl transition-transform" aria-hidden="true">+</span></button></h3>
           <div id="faq-1" role="region" aria-labelledby="faq-b1" class="acc-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
             <div class="overflow-hidden"><p class="px-5 pb-5 text-ink/75" data-i18n="a1q">Wallapop és compravenda entre particulars. Reviu digitalitza el circuit municipal i social: deixalleries, entitats d'inserció, Repair Cafès i empreses, amb traçabilitat oficial per a l'ARC i garantia en els productes reacondicionats.</p></div>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-white ring-1 ring-emerald-deep/10">
+        <div class="rounded-2xl bg-surface ring-1 ring-brand/10">
           <h3><button type="button" class="acc-btn flex w-full items-center justify-between gap-4 p-5 text-left font-semibold" aria-expanded="false" aria-controls="faq-2" id="faq-b2">
             <span data-i18n="q2">Quin cost té utilitzar la plataforma?</span>
-            <span class="acc-icon text-emerald-deep text-xl transition-transform" aria-hidden="true">+</span></button></h3>
+            <span class="acc-icon text-brand text-xl transition-transform" aria-hidden="true">+</span></button></h3>
           <div id="faq-2" role="region" aria-labelledby="faq-b2" class="acc-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
             <div class="overflow-hidden"><p class="px-5 pb-5 text-ink/75" data-i18n="a2q">Per a la ciutadania, l'accés és gratuït o de baix cost, i cada objecte té un preu d'estalvi o de recuperació clar. Per a administracions i empreses, el model és de subscripció. El detall dels preus es definirà durant el pilot.</p></div>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-white ring-1 ring-emerald-deep/10">
+        <div class="rounded-2xl bg-surface ring-1 ring-brand/10">
           <h3><button type="button" class="acc-btn flex w-full items-center justify-between gap-4 p-5 text-left font-semibold" aria-expanded="false" aria-controls="faq-3" id="faq-b3">
             <span data-i18n="q3">Com s'evita que la gent reservi i no reculli?</span>
-            <span class="acc-icon text-emerald-deep text-xl transition-transform" aria-hidden="true">+</span></button></h3>
+            <span class="acc-icon text-brand text-xl transition-transform" aria-hidden="true">+</span></button></h3>
           <div id="faq-3" role="region" aria-labelledby="faq-b3" class="acc-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
             <div class="overflow-hidden"><p class="px-5 pb-5 text-ink/75" data-i18n="a3q">Cada reserva té un termini de 72 hores. Si no es recull, l'objecte torna a estar disponible per a la comunitat. Estem dissenyant confirmacions i un sistema de reputació per reduir encara més els no-shows.</p></div>
           </div>
         </div>
 
-        <div class="rounded-2xl bg-white ring-1 ring-emerald-deep/10">
+        <div class="rounded-2xl bg-surface ring-1 ring-brand/10">
           <h3><button type="button" class="acc-btn flex w-full items-center justify-between gap-4 p-5 text-left font-semibold" aria-expanded="false" aria-controls="faq-4" id="faq-b4">
             <span data-i18n="q4">Compleix amb la normativa de l'ARC i protecció de dades?</span>
-            <span class="acc-icon text-emerald-deep text-xl transition-transform" aria-hidden="true">+</span></button></h3>
+            <span class="acc-icon text-brand text-xl transition-transform" aria-hidden="true">+</span></button></h3>
           <div id="faq-4" role="region" aria-labelledby="faq-b4" class="acc-panel grid grid-rows-[0fr] transition-[grid-template-rows] duration-300">
             <div class="overflow-hidden"><p class="px-5 pb-5 text-ink/75" data-i18n="a4q">Està dissenyat per als marcs del Decret Legislatiu 1/2009, la Llei 7/2022, la Directiva (UE) 2024/1799 i el RGPD/LOPDGDD. L'adreça exacta d'un particular mai es mostra al mapa, i el xat intern evita compartir telèfons o correus. La validació jurídica final forma part del pilot.</p></div>
           </div>
@@ -483,7 +501,7 @@
       <div>
         <p class="flex items-center gap-2 text-lg font-bold text-white">
           <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-            <g fill="#10B981"><circle cx="12" cy="11" r="5"/><circle cx="20" cy="11" r="5"/><circle cx="12" cy="19" r="5"/><circle cx="20" cy="19" r="5"/></g>
+            <g style="fill:rgb(var(--rgb-primary-light))"><circle cx="12" cy="11" r="5"/><circle cx="20" cy="11" r="5"/><circle cx="12" cy="19" r="5"/><circle cx="20" cy="19" r="5"/></g>
           </svg>
           Reviu
         </p>
@@ -522,12 +540,12 @@
         ca: {
           title: 'Reviu | Economia circular per a municipis, entitats i ciutadania',
           description: 'Reviu connecta deixalleries, Repair Cafès, entitats socials, empreses i ciutadania per trobar, reservar i reutilitzar objectes amb traçabilitat oficial. Apunta\'t al pilot.',
-          skip: 'Salta al contingut', lang_label: 'Idioma', nav_how: 'Com funciona', nav_who: 'Per a qui és', nav_impact: 'Impacte', nav_faq: 'Preguntes freqüents', nav_cta: 'Vull participar-hi'
+          skip: 'Salta al contingut', lang_label: 'Idioma', theme_label: 'Estil', nav_how: 'Com funciona', nav_who: 'Per a qui és', nav_impact: 'Impacte', nav_faq: 'Preguntes freqüents', nav_cta: 'Vull participar-hi'
         },
         es: {
           title: 'Reviu | Economía circular para municipios, entidades y ciudadanía',
           description: 'Reviu conecta puntos limpios, Repair Cafés, entidades sociales, empresas y ciudadanía para encontrar, reservar y reutilizar objetos con trazabilidad oficial. Apúntate al piloto.',
-          skip: 'Saltar al contenido', lang_label: 'Idioma', nav_how: 'Cómo funciona', nav_who: 'Para quién es', nav_impact: 'Impacto', nav_faq: 'Preguntas frecuentes', nav_cta: 'Quiero participar'
+          skip: 'Saltar al contenido', lang_label: 'Idioma', theme_label: 'Estil', nav_how: 'Cómo funciona', nav_who: 'Para quién es', nav_impact: 'Impacto', nav_faq: 'Preguntas frecuentes', nav_cta: 'Quiero participar'
         },
         en: {
           title: 'Reviu | Circular economy for cities, organisations and citizens',
@@ -843,9 +861,9 @@
           var on = t2 === selected;
           t2.setAttribute('aria-selected', on ? 'true' : 'false');
           t2.tabIndex = on ? 0 : -1;
-          t2.classList.toggle('bg-white', on);
+          t2.classList.toggle('bg-surface', on);
           t2.classList.toggle('shadow', on);
-          t2.classList.toggle('text-emerald-deep', on);
+          t2.classList.toggle('text-brand', on);
           t2.classList.toggle('text-ink/60', !on);
           var panel = document.getElementById(t2.getAttribute('aria-controls'));
           panel.hidden = !on;
