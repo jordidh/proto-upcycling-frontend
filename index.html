@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reviu | proto-upcycling-frontend</title>
   <meta name="description" content="Reviu: plataforma d'economia circular per trobar, filtrar i reservar objectes reutilitzables de deixalleries, Repair Cafès i botigues de segona mà.">
+  <!-- Estil visual: el tema s'aplica abans del primer pintat (veure js/theme.js) -->
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/themes/reviu.css">
+  <link rel="stylesheet" href="css/themes/nadal.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -16,6 +20,10 @@
         <span class="brand__logo" aria-hidden="true">♻</span>
         <span>Reviu <span class="brand__sub">| proto-upcycling-frontend</span></span>
       </a>
+      <label class="theme-switch">
+        <span>Estil</span>
+        <select id="theme-select" aria-label="Estil visual"></select>
+      </label>
     </div>
   </header>
 

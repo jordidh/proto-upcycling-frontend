@@ -2,34 +2,33 @@
    Reviu · estils (mobile-first, sense compilació)
    ========================================================================== */
 
-/* ---------- Tokens ---------- */
+/* ---------- Tokens ----------
+   Els valors vénen del tema actiu (css/themes/*.css, atribut data-theme).
+   Aquí només es componen en variables de color per als components. */
 :root {
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --ink: #1d2b25;
-  --muted: #5d6b64;
-  --line: #e2e0d8;
+  --bg: rgb(var(--rgb-bg));
+  --surface: rgb(var(--rgb-surface));
+  --ink: rgb(var(--rgb-ink));
+  --muted: rgb(var(--rgb-muted));
+  --line: rgb(var(--rgb-line));
 
-  --primary: #0d6b52;        /* maragda fosc: sostenibilitat */
-  --primary-ink: #ffffff;
-  --primary-hover: #0a5843;
-  --primary-soft: #e3f1ec;
+  --primary: rgb(var(--rgb-primary));
+  --primary-ink: rgb(var(--rgb-primary-ink));
+  --primary-hover: rgb(var(--rgb-primary-hover));
+  --primary-soft: rgb(var(--rgb-primary-soft));
 
-  --accent: #e4772b;         /* crida a l'acció */
-  --accent-hover: #cc6420;
+  --accent: rgb(var(--rgb-accent));
+  --accent-hover: rgb(var(--rgb-accent-hover));
 
-  --ok-bg: #e3f1ec;   --ok-ink: #0a5843;
-  --warn-bg: #fbf0d6; --warn-ink: #7a4f00;
-  --parts-bg: #e4edf7; --parts-ink: #24527e;
-  --co2-bg: #eaf4e4;  --co2-ink: #2f5d12;
+  --ok-bg: rgb(var(--rgb-ok-bg));     --ok-ink: rgb(var(--rgb-ok-ink));
+  --warn-bg: rgb(var(--rgb-warn-bg)); --warn-ink: rgb(var(--rgb-warn-ink));
+  --parts-bg: rgb(var(--rgb-parts-bg)); --parts-ink: rgb(var(--rgb-parts-ink));
+  --co2-bg: rgb(var(--rgb-co2-bg));   --co2-ink: rgb(var(--rgb-co2-ink));
 
-  --danger: #b42318;
-  --disabled-bg: #dedcd3;
-  --disabled-ink: #6b6b63;
+  --danger: rgb(var(--rgb-danger));
+  --disabled-bg: rgb(var(--rgb-disabled-bg));
+  --disabled-ink: rgb(var(--rgb-disabled-ink));
 
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow: 0 1px 2px rgba(20, 40, 30, 0.04), 0 8px 24px rgba(20, 40, 30, 0.06);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -40,7 +39,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink);
@@ -52,7 +51,7 @@ body.no-scroll { overflow: hidden; }
 
 img { display: block; max-width: 100%; }
 
-h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1, h2, h3 { line-height: 1.2; margin: 0; font-family: var(--font-display); }
 
 p { margin: 0; }
 
@@ -87,12 +86,31 @@ p { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 
-.header-inner { display: flex; align-items: center; min-height: 60px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.theme-switch select {
+  font: inherit;
+  color: var(--primary);
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  cursor: pointer;
+}
 
 .brand {
   display: inline-flex;
@@ -102,6 +120,7 @@ p { margin: 0; }
   color: var(--primary);
   text-decoration: none;
   font-size: 1.05rem;
+  font-family: var(--font-display);
 }
 
 .brand__logo {
@@ -119,10 +138,8 @@ p { margin: 0; }
 /* ---------- Hero i baròmetre ---------- */
 .hero {
   padding: 48px 0 40px;
-  color: #f2fbf7;
-  background:
-    radial-gradient(900px 400px at 85% -20%, rgba(255, 255, 255, 0.14), transparent 60%),
-    linear-gradient(135deg, #0d6b52 0%, #083f32 100%);
+  color: rgb(var(--rgb-hero-ink));
+  background: var(--hero-bg);
 }
 
 .eyebrow {
@@ -151,8 +168,8 @@ p { margin: 0; }
   margin-top: 32px;
   padding: 20px;
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--hero-card);
+  border: 1px solid var(--hero-card-line);
 }
 
 .impacte__title {
@@ -171,7 +188,7 @@ p { margin: 0; }
 .stat {
   padding: 14px 16px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--hero-card);
 }
 
 .stat dt { font-size: 0.85rem; opacity: 0.85; }
@@ -214,7 +231,7 @@ p { margin: 0; }
 .btn--accent { background: var(--accent); color: #fff; }
 .btn--accent:hover { background: var(--accent-hover); }
 
-.btn--light { background: #fff; color: var(--primary); margin-top: 22px; }
+.btn--light { background: var(--surface); color: var(--primary); margin-top: 22px; }
 .btn--light:hover { background: var(--primary-soft); }
 
 .btn--ghost { background: transparent; border-color: var(--line); color: var(--ink); }
@@ -278,7 +295,7 @@ p { margin: 0; }
   font: inherit;
   font-size: 16px; /* evita el zoom automàtic a iOS */
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
@@ -288,7 +305,7 @@ p { margin: 0; }
 .field select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(13, 107, 82, 0.15);
+  box-shadow: 0 0 0 3px rgb(var(--rgb-primary) / 0.15);
 }
 
 .field input[aria-invalid="true"],
@@ -371,7 +388,7 @@ p { margin: 0; }
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 2px 4px rgba(20, 40, 30, 0.06), 0 14px 32px rgba(20, 40, 30, 0.1);
+  box-shadow: var(--shadow-lift);
 }
 
 .card__media {

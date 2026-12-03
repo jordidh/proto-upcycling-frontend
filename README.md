@@ -106,7 +106,9 @@ No build step or backend is required. Open `index.html` in a browser, or serve t
 ## Structure
 
 - `index.html`: semantic structure for the page and modal.
-- `css/styles.css`: responsive (mobile-first) styles with color tokens in `:root`.
+- `css/styles.css`: responsive (mobile-first) styles that read the design tokens of the active theme.
+- `css/themes/`: one file per visual style (`reviu.css`, `nadal.css`). To add a style, see the instructions in `js/theme.js`.
+- `js/theme.js`: style selector; remembers the choice in `localStorage`.
 - `js/data.js`: mock item data (`ITEMS`).
 - `js/app.js`: search, filters, rendering, reservation modal, and persistence in `localStorage`.
 
@@ -121,6 +123,14 @@ MIT; see `LICENSE`.
 ---
 
 ## Changelog
+
+### v0.4.0 — 2026-12-03
+
+**Added**
+- Visual style selector ("Estil") in the header of the catalogue and on the landing page. Two styles are available: Reviu (the original) and Nadal, inspired by the "Fem espai per al Nadal!" illustration. The choice is remembered in the browser, and `?theme=nadal` forces a style.
+
+**Changed**
+- Colours and fonts now come from theme files in `css/themes/`, so new styles can be added without editing the components.
 
 ### v0.3.0 — 2026-11-21
 
