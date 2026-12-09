@@ -106,6 +106,7 @@ No build step or backend is required. Open `index.html` in a browser, or serve t
 ## Structure
 
 - `index.html`: semantic structure for the page and modal.
+- `landing/index.html`: Reviu pilot landing page. `landing/index-v2.html` is an alternative version with a different visual style.
 - `css/styles.css`: responsive (mobile-first) styles that read the design tokens of the active theme.
 - `css/themes/`: one file per visual style (`reviu.css`, `nadal.css`). To add a style, see the instructions in `js/theme.js`.
 - `js/theme.js`: style selector; remembers the choice in `localStorage`.
@@ -123,6 +124,11 @@ MIT; see `LICENSE`.
 ---
 
 ## Changelog
+
+### v0.5.0 — 2026-12-09
+
+**Added**
+- New landing page variant at `landing/index-v2.html`, with a visual style inspired by the Corridor benefits-brokerage site: warm paper background, serif headings, blurred gradient glows, a floating catalogue card in the hero, scroll-reveal animations, animated impact counters and a tabbed "How it works" section. The original `landing/index.html` is unchanged.
 
 ### v0.4.0 — 2026-12-03
 
